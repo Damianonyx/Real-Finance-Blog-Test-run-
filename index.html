@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Finance Decoded</title>
+
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-soft: #050507;
+      --card: #08080d;
+      --card-2: #0d0d14;
+      --text: #f5f5f7;
+      --muted: #a7a7ad;
+      --line: rgba(255, 255, 255, 0.14);
+      --purple: #7c3cff;
+      --purple-soft: #a879ff;
+      --blue: #246bff;
+      --glow: 0 0 45px rgba(124, 60, 255, 0.38);
+      --radius: 28px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(124, 60, 255, 0.22), transparent 30%),
+        radial-gradient(circle at 10% 35%, rgba(36, 107, 255, 0.15), transparent 28%),
+        #000;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* NAVBAR */
+
+    .nav-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 50;
+      margin-top: 28px;
+    }
+
+    .navbar {
+      min-height: 86px;
+      border: 1px solid var(--line);
+      background: rgba(4, 4, 7, 0.78);
+      backdrop-filter: blur(22px);
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.03),
+        0 0 35px rgba(255, 255, 255, 0.04);
+    }
+
+    .real-logo {
+      letter-spacing: 16px;
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .menu-icon {
+      display: none;
+      width: 42px;
+      height: 30px;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .menu-icon span {
+      height: 2px;
+      width: 100%;
+      background: #aaa;
+      display: block;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 120px 0 80px;
+    }
+
+    .back-pill {
+      width: fit-content;
+      padding: 12px 34px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.85rem;
+      margin-bottom: 70px;
+      box-shadow: inset 0 0 16px rgba(255,255,255,0.05);
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 10vw, 8.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+      max-width: 980px;
+      font-weight: 800;
+    }
+
+    .hero-subtitle {
+      margin-top: 34px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+    }
+
+    /* AUTHOR META */
+
+    .meta-grid {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 60px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 38px 0;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    .meta-value {
+      font-size: clamp(1.4rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: #d9d9df;
+    }
+
+    .meta-value a {
+      color: #fff;
+      border-bottom: 1px solid rgba(124, 60, 255, 0.7);
+    }
+
+    .meta-value a:hover {
+      color: var(--purple-soft);
+    }
+
+    /* FEATURE IMAGE */
+
+    .feature-card {
+      margin-top: 72px;
+      min-height: 440px;
+      border-radius: 34px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.95), rgba(0,0,0,0.45)),
+        radial-gradient(circle at 78% 48%, rgba(124, 60, 255, 0.55), transparent 26%),
+        linear-gradient(135deg, #020203, #0b0618 60%, #100927);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      padding: 56px;
+      box-shadow: var(--glow);
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: 40px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(124, 60, 255, 0.45), transparent 42%),
+        linear-gradient(145deg, rgba(255,255,255,0.14), transparent);
+      filter: blur(0.2px);
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      right: 70px;
+      top: 0;
+      width: 220px;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.04) 0,
+        rgba(255,255,255,0.04) 1px,
+        transparent 1px,
+        transparent 38px
+      );
+    }
+
+    .feature-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      color: var(--purple-soft);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .coin {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #4482ff, #6d35ff 55%, #05050a);
+      box-shadow: 0 0 25px rgba(124, 60, 255, 0.7);
+      font-weight: 900;
+      font-size: 1.4rem;
+    }
+
+    .feature-card h2 {
+      text-transform: uppercase;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 22px;
+    }
+
+    .feature-card p {
+      color: #d2d2d8;
+      max-width: 460px;
+      margin-bottom: 28px;
+    }
+
+    .feature-points {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: #d8d0ff;
+      font-size: 0.9rem;
+    }
+
+    .feature-points span::before {
+      content: "•";
+      color: var(--purple-soft);
+      margin-right: 8px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 90px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      color: var(--purple-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      max-width: 830px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 430px;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)),
+        var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -50px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(124, 60, 255, 0.18);
+      filter: blur(30px);
+    }
+
+    .card-number {
+      color: var(--purple-soft);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+    }
+
+    .card h4 {
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .wide-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    .large-card {
+      min-height: 420px;
+    }
+
+    .list-card ul {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+      color: #d0d0d6;
+    }
+
+    .list-card li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .list-card li::before {
+      content: "↳";
+      color: var(--purple-soft);
+      margin-right: 10px;
+    }
+
+    /* ROADMAP */
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.025);
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+    }
+
+    .timeline-date {
+      color: var(--purple-soft);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    /* VERDICT */
+
+    .verdict {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 60, 255, 0.2), transparent 36%),
+        #000;
+    }
+
+    .verdict-box {
+      border: 1px solid var(--line);
+      border-radius: 38px;
+      padding: 50px;
+      background: rgba(255,255,255,0.025);
+      box-shadow: var(--glow);
+    }
+
+    .verdict-box p {
+      color: #d6d6dc;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      max-width: 920px;
+    }
+
+    footer {
+      padding: 50px 0 80px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-icon {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 95px;
+      }
+
+      .back-pill {
+        margin-bottom: 55px;
+      }
+
+      .meta-grid,
+      .grid,
+      .wide-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card {
+        padding: 34px;
+        min-height: 520px;
+      }
+
+      .feature-card::before {
+        right: -160px;
+        top: 210px;
+      }
+
+      .feature-card::after {
+        opacity: 0.55;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-desc {
+        margin-top: 20px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .navbar {
+        min-height: 76px;
+        padding: 0 24px;
+      }
+
+      .real-logo {
+        letter-spacing: 11px;
+        font-size: 1.15rem;
+      }
+
+      .hero {
+        padding-top: 80px;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 18vw, 5.6rem);
+      }
+
+      .meta-grid {
+        gap: 32px;
+      }
+
+      .feature-card {
+        border-radius: 26px;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      .verdict-box {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page nav-wrap">
+    <nav class="navbar">
+      <a href="#" class="real-logo">REAL</a>
+
+      <div class="nav-links">
+        <a href="#thesis">Research Thesis</a>
+        <a href="#deep-dive">Deep Dive</a>
+        <a href="#technical">Technical Analysis</a>
+        <a href="#updates">Updates</a>
+        <a href="#verdict">Verdict</a>
+      </div>
+
+      <div class="menu-icon" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="back-pill">← All Posts</div>
+
+      <p class="category">Research / RWA Infrastructure</p>
+
+      <h1>Real Finance Decoded</h1>
+
+      <p class="hero-subtitle">
+        Original research focused on the REAL ecosystem, tokenization, real-world assets,
+        and the future of blockchain infrastructure.
+      </p>
+
+      <div class="meta-grid">
+        <div>
+          <p class="meta-label">Written by</p>
+          <p class="meta-value">
+            <a href="https://x.com/GeekyDamian" target="_blank" rel="noopener">
+              @GeekyDamian
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <p class="meta-label">Published</p>
+          <p class="meta-value">May 25th, 2025</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-inner">
+          <div class="mini-brand">
+            <div class="coin">R</div>
+            Real Finance
+          </div>
+
+          <h2>Beyond Tokenization</h2>
+
+          <p>
+            The future of RWAs will not be won by simply putting assets on-chain.
+            It will be won by infrastructure that makes those assets credible,
+            risk-aware, liquid, insured, and usable at scale.
+          </p>
+
+          <div class="feature-points">
+            <span>Tokenization</span>
+            <span>Risk Metadata</span>
+            <span>Validators</span>
+            <span>Insurance</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="thesis">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Research Thesis</p>
+          <h3>The RWA problem is not just access. It is trust.</h3>
+        </div>
+
+        <p class="section-desc">
+          This section frames the core argument of the blog: tokenized assets need
+          verification, risk scoring, liquidity, insurance, and recovery systems.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <p class="card-number">01 / Thesis</p>
+          <h4>The RWA Problem</h4>
+          <p>
+            Real-world assets depend on legal claims, cash flows, counterparties,
+            valuation, and enforcement. Tokenization improves access, but it does
+            not automatically remove real-world risk.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">02 / Thesis</p>
+          <h4>Why Real Finance Matters</h4>
+          <p>
+            Real Finance becomes interesting when viewed as infrastructure for
+            asset accountability: tokenization, business validators, metadata,
+            insurance, and recovery.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">03 / Thesis</p>
+          <h4>Key Takeaways</h4>
+          <p>
+            The main idea is simple: RWAs need more than issuance. They need a
+            full trust stack that can support institutional-grade on-chain finance.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="deep-dive">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Real Finance Deep Dive</p>
+          <h3>Breaking down the infrastructure layer.</h3>
+        </div>
+
+        <p class="section-desc">
+          A structured look at what Real Finance is building and how each part of
+          the ecosystem connects to the RWA lifecycle.
+        </p>
+      </div>
+
+      <div class="wide-grid">
+        <article class="card large-card">
+          <p class="card-number">Deep Dive</p>
+          <h4>What Is Real Finance?</h4>
+          <p>
+            Real Finance can be explored as a blockchain infrastructure project
+            designed around tokenized real-world assets, business validation,
+            risk intelligence, insurance logic, and ecosystem-level coordination.
+          </p>
+          <br />
+          <p>
+            Instead of treating RWAs as simple tokens, this blog studies the full
+            asset lifecycle: onboarding, validation, metadata, pricing, risk,
+            investor access, liquidity, and recovery.
+          </p>
+        </article>
+
+        <article class="card list-card">
+          <p class="card-number">Topics</p>
+          <ul>
+            <li>Dual Validator System</li>
+            <li>Business Validators</li>
+            <li>Risk Metadata</li>
+            <li>Insurance Layer</li>
+            <li>Disaster Recovery Fund</li>
+            <li>RWA Trust Stack</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="technical">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Technical Analysis</p>
+          <h3>From protocol design to market structure.</h3>
+        </div>
+
+        <p class="section-desc">
+          This section makes the website feel like a research desk, not just a
+          blog. Each topic should explain both the concept and why it matters.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <p class="card-number">01 / Technical</p>
+          <h4>Protocol Architecture</h4>
+          <p>
+            Analyze how the network supports tokenization, validators, settlement,
+            metadata, business logic, and asset lifecycle coordination.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">02 / Technical</p>
+          <h4>Tokenomics</h4>
+          <p>
+            Break down $ASSET utility across staking, fees, governance, validator
+            access, ecosystem incentives, and economic security.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">03 / Technical</p>
+          <h4>Risk Model</h4>
+          <p>
+            Study probability of default, asset grading, insurance coverage,
+            tranches, risk-adjusted yield, and investor protection.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">04 / Technical</p>
+          <h4>Staking</h4>
+          <p>
+            Explain staking as more than passive rewards. In an RWA network, staking
+            becomes part of alignment, security, and accountability.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">05 / Technical</p>
+          <h4>Security Model</h4>
+          <p>
+            Cover validator slashing, oracle dependency, smart contract risk,
+            insurance counterparty risk, custody, and disaster recovery.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">06 / Technical</p>
+          <h4>Market Analysis</h4>
+          <p>
+            Track price, volume, market cap, liquidity, staking participation,
+            unlocks, adoption milestones, and ecosystem demand.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Ecosystem Updates</p>
+          <h3>Tracking the REAL ecosystem as it develops.</h3>
+        </div>
+
+        <p class="section-desc">
+          This section can be updated regularly so the blog stays alive and useful
+          beyond the first publication.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Update 01</div>
+          <div>
+            <h4>Nimbus Capital</h4>
+            <p>
+              Analyze what institutional capital means for Real Finance,
+              ecosystem expansion, and RWA infrastructure credibility.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Update 02</div>
+          <div>
+            <h4>RedStone Integration</h4>
+            <p>
+              Explore why RWA infrastructure needs reliable pricing, reserve data,
+              oracle feeds, and risk intelligence.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Update 03</div>
+          <div>
+            <h4>Stobox Partnership</h4>
+            <p>
+              Break down how regulated tokenization platforms can connect with
+              specialized blockchain infrastructure.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Update 04</div>
+          <div>
+            <h4>Staking Campaign</h4>
+            <p>
+              Track early staking participation, reward design, validator readiness,
+              and how $ASSET supports the network.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-date">Update 05</div>
+          <div>
+            <h4>Roadmap Tracker</h4>
+            <p>
+              Follow major ecosystem milestones from token launch to MVP, mainnet,
+              institutional onboarding, and live tokenized assets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="case-studies">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Case Studies</p>
+          <h3>Testing the thesis with real asset categories.</h3>
+        </div>
+
+        <p class="section-desc">
+          Case studies make the blog original because they show how the REAL
+          infrastructure thesis could apply to different real-world markets.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <p class="card-number">Case 01</p>
+          <h4>Tokenized Private Credit</h4>
+          <p>
+            How SME credit and future cash flows could become more accessible
+            through tokenized financing and risk-scored markets.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">Case 02</p>
+          <h4>Tokenized Bonds</h4>
+          <p>
+            How institutional fixed-income products could benefit from faster
+            settlement, fractional access, and programmable compliance.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-number">Case 03</p>
+          <h4>Solar Financing</h4>
+          <p>
+            How infrastructure projects with predictable cash flows can become
+            investable through tokenized asset markets.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Comparison Hub</p>
+          <h3>Real Finance against the wider RWA stack.</h3>
+        </div>
+
+        <p class="section-desc">
+          This section should compare Real Finance with generic L1s, tokenization
+          platforms, and broader RWA infrastructure projects.
+        </p>
+      </div>
+
+      <div class="wide-grid">
+        <article class="card">
+          <p class="card-number">Framework</p>
+          <h4>The RWA Trust Stack</h4>
+          <p>
+            Asset verification → compliance → tokenization → risk scoring →
+            insurance → validator accountability → liquidity → recovery.
+          </p>
+        </article>
+
+        <article class="card list-card">
+          <p class="card-number">Compare</p>
+          <ul>
+            <li>Real vs Generic L1s</li>
+            <li>Real vs RWA Tokenization Platforms</li>
+            <li>Real’s Unique Position</li>
+            <li>Strengths and Limitations</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="verdict" class="verdict">
+      <div class="verdict-box">
+        <p class="section-kicker">Final Verdict</p>
+        <h3>Tokenization is the beginning, not the finish line.</h3>
+        <br />
+
+        <p>
+          Real Finance Decoded is built around one core idea: the next phase of
+          blockchain infrastructure will not only be about issuing assets on-chain.
+          It will be about making those assets verifiable, liquid, risk-aware,
+          insured, and recoverable under stress.
+        </p>
+        <br />
+
+        <p>
+          The strongest research question is not simply “Can Real Finance tokenize
+          assets?” The stronger question is: can it help build the trust layer that
+          serious RWA markets need?
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <p>© 2025 Real Finance Decoded.</p>
+    <p>Built for original research on REAL, RWAs, tokenization, and blockchain infrastructure.</p>
+  </footer>
+</body>
+</html>
